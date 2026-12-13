@@ -1,0 +1,24 @@
+global:
+  scrape_interval: 15s
+
+rule_files:
+  - /etc/prometheus/alert_rules.yml
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'telco_power_monitor'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['localhost:8000']
+
+  - job_name: 'power_optimizer'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['localhost:8100']
+
+  - job_name: 'node'
+    static_configs:
+      - targets: ['localhost:9100']

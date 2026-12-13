@@ -1,0 +1,16 @@
+# Ignore Python cache and virtual environment
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ignore OS/editor junk
+.DS_Store
+.vscode/
+.idea/
+
+# Ignore logs and build outputs
+*.log
+build/
+dist/
+*.egg-info/

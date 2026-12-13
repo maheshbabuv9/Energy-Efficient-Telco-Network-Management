@@ -1,0 +1,11 @@
+groups:
+- name: power-mode-alerts
+  rules:
+  - alert: StationStuckInSavingMode
+    expr: min_over_time(base_station_power_mode{station_id!=""}[10m]) == 1
+    for: 0m
+    labels:
+      severity: warning
+    annotations:
+      summary: "Station {{ $labels.station_id }} in POWER SAVING for > 10 minutes"
+      description: "This suggests extended low network load. Check if manual re-balancing needed."
